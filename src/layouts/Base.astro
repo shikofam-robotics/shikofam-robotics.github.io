@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { site } from '../data/plan';
+import { locales, defaultLang, homePath, localeMeta, type Lang } from '../i18n/locales';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  /** Path of this page; defaults to the locale's landing page. */
+  path?: string;
+  /** Emit hreflang links to the other locales' landing pages. */
+  alternates?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  lang = defaultLang,
+  title = site.title[lang],
+  description = site.description[lang],
+  path = homePath(lang),
+  alternates = true,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(localeMeta[lang].ogImage, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#org`,
+      name: site.name,
+      url: site.url,
+      logo: new URL('/logo.png', site.url).href,
+      sameAs: [site.github],
+      description: site.description[lang],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      publisher: { '@id': `${site.url}/#org` },
+      inLanguage: [...locales],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: ['Robot fleet management', 'Embodied AI', 'ROS 2', 'Edge AI', 'Robot learning'],
+      dateModified: site.updated,
+      primaryImageOfPage: ogImage,
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {alternates && locales.map((loc) => <link rel="alternate" hreflang={loc} href={new URL(homePath(loc), site.url).href} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(homePath(defaultLang), site.url).href} />}
+    <meta name="theme-color" content="#16191F" />
+    <meta name="author" content={site.name} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={localeMeta[lang].og} />
+    {alternates && locales.filter((loc) => loc !== lang).map((loc) => <meta property="og:locale:alternate" content={localeMeta[loc].og} />)}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href={lang === 'ru'
+        ? 'https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap'
+        : 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap'}
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

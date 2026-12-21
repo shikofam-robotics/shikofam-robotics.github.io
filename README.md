@@ -1,23 +1,33 @@
 # shikofam-robotics.github.io
 
-The website of **ShikoFam Robotics**: a family building an open-source robot fleet to help Mom with the mess.
+The website of **ShikoFam Robotics**: a family of five building an open-source robot fleet to clean up the toys and socks.
 The landing page is the project plan, including the full shopping list.
 
 Live at **https://shikofam-robotics.dev**.
 
 ## Editing the plan
 
-Everything that changes over time (shopping list, prices, budget, print order, roadmap) lives in
-[`src/data/plan.ts`](src/data/plan.ts). Mark rough prices with `estimate: true` and they get an "≈".
+The site is in English (`/`) and Russian (`/ru/`). Both pages render the same template,
+[`src/components/Landing.astro`](src/components/Landing.astro); every piece of text is written as
+`l('English', 'Русский')`, so a change to one language sits right next to the other.
+
+- Plan data (shopping list, prices, budget, print order, roadmap): [`src/data/plan.ts`](src/data/plan.ts).
+  Mark rough prices with `estimate: true` and they get an "≈".
+- All other page copy: [`src/i18n/ui.ts`](src/i18n/ui.ts).
+- The logo lives in [`src/components/Logo.astro`](src/components/Logo.astro); keep `public/favicon.svg`
+  and `design/og*.svg` in sync with it.
+
 Bump `site.updated` and the `<lastmod>` in `public/sitemap.xml` when you change the plan.
 
 To offer the slide deck as a download, export it as PDF and save it as `public/sock-fleet-plan.pdf`.
 The "Download the plan" buttons appear automatically on the next build.
 
-The social preview image is `public/og.png`, rendered from `design/og.svg`:
+The social preview images (`public/og.png`, `public/og-ru.png`) and `public/logo.png` are rendered from SVG:
 
 ```sh
 rsvg-convert -w 1200 -h 630 design/og.svg -o public/og.png
+rsvg-convert -w 1200 -h 630 design/og-ru.svg -o public/og-ru.png
+rsvg-convert -w 512 -h 512 public/favicon.svg -o public/logo.png
 ```
 
 ## Setup

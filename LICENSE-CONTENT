@@ -1,0 +1,16 @@
+Content licence
+
+The written content and diagrams of this website (everything under src/ that is
+prose, tables or diagrams, and the exported plan PDF) are © 2026 ShikoFam Robotics
+and licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+When you reuse them, credit: "ShikoFam Robotics — shikofam-robotics.dev", with a link.
+
+Not covered by this licence or by the MIT licence (all rights reserved):
+- the ShikoFam Robotics name and logo, and the favicon and social images;
+- robot designs, characters and names;
+- any photos or videos of people.
+
+The site's source code (templates, styles, configuration, workflows) is licensed
+under the MIT licence in LICENSE.

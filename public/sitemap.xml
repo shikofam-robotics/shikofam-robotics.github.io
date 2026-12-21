@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://shikofam-robotics.dev/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shikofam-robotics.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shikofam-robotics.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shikofam-robotics.dev/"/>
+  </url>
+  <url>
+    <loc>https://shikofam-robotics.dev/ru/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shikofam-robotics.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shikofam-robotics.dev/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shikofam-robotics.dev/"/>
+  </url>
+</urlset>

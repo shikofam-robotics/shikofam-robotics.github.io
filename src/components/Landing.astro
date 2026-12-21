@@ -1,0 +1,287 @@
+---
+import { existsSync } from 'node:fs';
+import Logo from './Logo.astro';
+import { site, phases, budget, printOrder, makerSpace, roadmap } from '../data/plan';
+import { ui } from '../i18n/ui';
+import { locales, homePath, localeMeta, type Lang } from '../i18n/locales';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = <T extends Record<Lang, string>>(x: T) => x[lang];
+
+// Drop the exported deck at public/sock-fleet-plan.pdf and the download buttons appear.
+const hasPdf = existsSync(new URL('../../public/sock-fleet-plan.pdf', import.meta.url));
+const ms = t(ui.demo.ms);
+---
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href={homePath(lang)}><Logo />ShikoFam Robotics</a>
+    <ul>
+      <li><a href="#why">{t(ui.nav.why)}</a></li>
+      <li><a href="#how">{t(ui.nav.how)}</a></li>
+      <li><a href="#demo">{t(ui.nav.demo)}</a></li>
+      <li><a href="#robots">{t(ui.nav.robots)}</a></li>
+      <li><a href="#team">{t(ui.nav.team)}</a></li>
+      <li><a href="#shopping-list">{t(ui.nav.shopping)}</a></li>
+      <li><a href="#roadmap">{t(ui.nav.roadmap)}</a></li>
+    </ul>
+    <div class="langs" role="group" aria-label={t(ui.nav.language)}>
+      {locales.map((loc) => (
+        <a href={homePath(loc)} hreflang={loc} lang={loc} aria-current={loc === lang ? 'page' : undefined} title={localeMeta[loc].label}>{loc.toUpperCase()}</a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="dark hero">
+    <div class="wrap">
+      <p class="eyebrow">{t(ui.hero.eyebrow)}</p>
+      <h1>{t(ui.hero.h1a)}<em>{t(ui.hero.h1em)}</em>{t(ui.hero.h1b)}</h1>
+      <p class="lead">{t(ui.hero.lead)}</p>
+      <div class="ctas">
+        <a class="btn primary" href="#shopping-list">{t(ui.hero.ctaShop)}</a>
+        {hasPdf && <a class="btn ghost" href="/sock-fleet-plan.pdf" download>{t(ui.hero.ctaPdf)}</a>}
+        <a class="btn ghost" href={site.github} rel="me">{t(ui.hero.ctaGithub)}</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span style="background:#E8692A"></span><span style="background:#4C8BE0"></span><span style="background:#F08A4B"></span></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.why.eyebrow)}</p>
+        <h2>{t(ui.why.h2)}</h2>
+        <p class="lead">{t(ui.why.lead)}</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>{ui.why.th.map((h) => <th>{t(h)}</th>)}</tr></thead>
+          <tbody>{ui.why.rows.map((row) => <tr>{row.map((c) => <td>{t(c)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.how.eyebrow)}</p>
+        <h2>{t(ui.how.h2)}</h2>
+      </div>
+      <div class="robots-row">
+        {ui.how.robots.map((r) => <div class="node"><h3>{t(r.t)}</h3><p>{t(r.d)}</p></div>)}
+      </div>
+      <p class="link-label mesh">{t(ui.how.mesh)}</p>
+      <div class="platform-row">
+        <div class="node hub"><h3>{t(ui.how.platform.t)}</h3><ul>{ui.how.platform.items.map((i) => <li>{t(i)}</li>)}</ul><p class="hub-note">{t(ui.how.platform.note)}</p></div>
+        <div class="node"><h3>{t(ui.how.app.t)}</h3><p>{t(ui.how.app.d)}</p></div>
+      </div>
+      <div class="grid g2 spaced">
+        <div class="card hero-card"><p class="k">{t(ui.how.choice.k)}</p><h3>{t(ui.how.choice.t)}</h3><p>{t(ui.how.choice.d)}</p></div>
+        <div class="card">
+          <p class="k">{t(ui.how.open.k)}</p>
+          <h3>{t(ui.how.open.t)}</h3>
+          <ul>{ui.how.open.items.map((i) => <li>{t(i)}</li>)}</ul>
+          <p>{t(ui.how.open.note)}</p>
+        </div>
+      </div>
+      <div class="chips" aria-label={t(ui.how.stack)}>
+        <span>Rust</span><span>ROS 2 Jazzy</span><span>C++ (rclcpp)</span><span>Zenoh</span><span>TypeScript</span><span>Foxglove</span><span>Prometheus</span><span>Grafana</span><span>Python</span><span>LeRobot</span><span>YOLO26n</span><span>NVIDIA Jetson + TensorRT</span><span>MCAP</span><span>Nix</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.demo.eyebrow)}</p>
+        <h2>{t(ui.demo.h2)}</h2>
+        <p class="lead">{t(ui.demo.lead)}</p>
+      </div>
+      <div class="demo">
+        <figure class="chart">
+          <svg viewBox="0 0 1000 560" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">{t(ui.demo.chartTitle)}</title>
+            <desc id="chart-desc">{t(ui.demo.chartDesc)}</desc>
+            <g font-family="Inter, system-ui, sans-serif" font-size="24" fill="#4A4F58">
+              <line x1="110" y1="80" x2="980" y2="80" stroke="#DDD7CB" stroke-width="2"/>
+              <line x1="110" y1="265" x2="980" y2="265" stroke="#DDD7CB" stroke-width="2"/>
+              <line x1="110" y1="40" x2="110" y2="450" stroke="#16191F" stroke-width="3"/>
+              <line x1="110" y1="450" x2="980" y2="450" stroke="#16191F" stroke-width="3"/>
+              <text x="98" y="88" text-anchor="end">100%</text>
+              <text x="98" y="273" text-anchor="end">50%</text>
+              <text x="98" y="458" text-anchor="end">0%</text>
+              <text x="150" y="490" text-anchor="middle">0 {ms}</text>
+              <text x="310" y="490" text-anchor="middle">50 {ms}</text>
+              <text x="470" y="490" text-anchor="middle">100 {ms}</text>
+              <text x="630" y="490" text-anchor="middle">200 {ms}</text>
+              <text x="790" y="490" text-anchor="middle">500 {ms}</text>
+              <text x="940" y="490" text-anchor="middle">{t(ui.demo.offline)}</text>
+              <text x="545" y="540" text-anchor="middle" fill="#16191F" font-weight="600">{t(ui.demo.axis)}</text>
+              <polyline points="150,80 310,80 470,80 630,82 790,82 940,84" fill="none" stroke="#4C8BE0" stroke-width="6" stroke-linejoin="round"/>
+              <polyline points="150,88 310,120 470,255 630,395 790,444 940,446" fill="none" stroke="#E8692A" stroke-width="6" stroke-linejoin="round"/>
+              <text x="560" y="60" fill="#2B64B5" font-weight="600">{t(ui.demo.jetson)}</text>
+              <text x="650" y="370" fill="#B4501A" font-weight="600">{t(ui.demo.pi)}</text>
+            </g>
+          </svg>
+          <figcaption class="note">{t(ui.demo.caption)}</figcaption>
+        </figure>
+        <div class="card">
+          <h3>{t(ui.demo.howTitle)}</h3>
+          <ol class="steps">{ui.demo.steps.map((s) => <li>{t(s)}</li>)}</ol>
+        </div>
+      </div>
+      <div class="table-wrap spaced">
+        <table>
+          <thead><tr>{ui.demo.th.map((h) => <th>{t(h)}</th>)}</tr></thead>
+          <tbody>{ui.demo.rows.map((row) => <tr>{row.map((c) => <td>{t(c)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">{t(ui.demo.note)}</p>
+    </div>
+  </section>
+
+  <section id="robots" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.robots.eyebrow)}</p>
+        <h2>{t(ui.robots.h2)}</h2>
+        <p class="lead">{t(ui.robots.lead)}</p>
+      </div>
+      <div class="grid g2">
+        <div class="card"><p class="k">{t(ui.robots.a.k)}</p><h3>{t(ui.robots.a.t)}</h3><p>{t(ui.robots.a.d)}</p></div>
+        <div class="card hero-card"><p class="k">{t(ui.robots.b.k)}</p><h3>{t(ui.robots.b.t)}</h3><p>{t(ui.robots.b.d)}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.team.eyebrow)}</p>
+        <h2>{t(ui.team.h2)}</h2>
+        <p class="lead">{t(ui.team.lead)}</p>
+      </div>
+      <div class="grid g3">
+        {ui.team.members.map((m) => (
+          <div class={`card${'highlight' in m && m.highlight ? ' hero-card' : ''}`}><p class="k">{t(m.k)}</p><h3>{t(m.t)}</h3><p>{t(m.d)}</p></div>
+        ))}
+        <div class="card">
+          <h3>{t(ui.team.flowTitle)}</h3>
+          <ol class="steps">{ui.team.flow.map((f) => <li>{t(f)}</li>)}</ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shopping-list">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.shop.eyebrow)}</p>
+        <h2>{t(ui.shop.h2)}</h2>
+        <p class="lead">{t(ui.shop.leadA)} <span class="est">≈</span> {t(ui.shop.leadB)}</p>
+      </div>
+
+      {phases.map((phase) => (
+        <div class="phase" id={phase.id}>
+          <div class="phase-head"><span class="pill">{t(phase.label)} · {t(phase.when)}</span><h3>{t(phase.title)}</h3></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>{ui.shop.th.map((h) => <th>{t(h)}</th>)}</tr></thead>
+              <tbody>
+                {phase.items.map((item) => (
+                  <tr>
+                    <td>{t(item.name)}</td>
+                    <td>{t(item.why)}</td>
+                    <td class="cost">{item.estimate && <span class="est" title={t(ui.shop.estimate)}>≈ </span>}{t(item.cost)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {phase.extras && (
+            <div class="side">
+              <div class="card"><h3>{t(ui.shop.filament)}</h3><ul>{phase.extras.map((e) => <li>{t(e)}</li>)}</ul></div>
+              <div class="card"><h3>{t(ui.shop.printOrder)}</h3><ol class="steps">{printOrder.map((p) => <li>{t(p)}</li>)}</ol></div>
+            </div>
+          )}
+        </div>
+      ))}
+
+      <div class="phase">
+        <div class="phase-head"><span class="pill">{t(ui.shop.maker.pill)}</span><h3>{t(ui.shop.maker.title)}</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>{ui.shop.maker.th.map((h) => <th>{t(h)}</th>)}</tr></thead>
+            <tbody>{makerSpace.map((m) => <tr><td>{t(m.need)}</td><td>{t(m.tool)}</td><td>{t(m.when)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="note">{t(ui.shop.maker.note)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="accent" id="budget">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.budget.eyebrow)}</p>
+        <h2>{t(ui.budget.h2)}</h2>
+      </div>
+      <div class="budget">
+        {budget.map((b) => <div><strong>{b.amount}</strong><span><b>{t(b.label)}:</b> {t(b.detail)}</span></div>)}
+      </div>
+      <p class="note">{t(ui.budget.note)}</p>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.roadmap.eyebrow)}</p>
+        <h2>{t(ui.roadmap.h2)}</h2>
+        <p class="lead">{t(ui.roadmap.lead)}</p>
+      </div>
+      <ol class="roadmap grid g3">
+        {roadmap.map((r, i) => (
+          <li class={`card${i === 4 ? ' hero-card' : ''}`}><p class="k">{t(ui.roadmap.phase)} {i + 1}</p><h3>{t(r.title)}</h3><p>{t(ui.roadmap.demo)}: {t(r.demo)}.</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="safety" class="dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.safety.eyebrow)}</p>
+        <h2>{t(ui.safety.h2)}</h2>
+      </div>
+      <div class="grid g3">
+        {ui.safety.rules.map((r) => <div class="card"><h3>{t(r.t)}</h3><p>{t(r.d)}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{t(ui.follow.eyebrow)}</p>
+        <h2>{t(ui.follow.h2)}</h2>
+        <p class="lead">{t(ui.follow.lead)}</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href={site.github} rel="me">{t(ui.follow.cta)}</a>
+        {hasPdf && <a class="btn" href="/sock-fleet-plan.pdf" download>{t(ui.hero.ctaPdf)}</a>}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 ShikoFam Robotics · {t(ui.footer.content)} <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · {t(ui.footer.code)} MIT</p>
+    <p>{t(ui.footer.credit)}</p>
+  </div>
+</footer>
