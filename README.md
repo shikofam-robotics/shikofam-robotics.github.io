@@ -19,8 +19,15 @@ The site is in English (`/`) and Russian (`/ru/`). Both pages render the same te
 
 Bump `site.updated` and the `<lastmod>` in `public/sitemap.xml` when you change the plan.
 
-To offer the slide deck as a download, export it as PDF and save it as `public/sock-fleet-plan.pdf`.
-The "Download the plan" buttons appear automatically on the next build.
+The downloadable plan, `public/sock-fleet-plan.pdf`, is an 11-page LinkedIn-style carousel (4:5 pages)
+rendered from [`design/carousel.html`](design/carousel.html):
+
+```sh
+google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=6000 \
+  --print-to-pdf=public/sock-fleet-plan.pdf "file://$PWD/design/carousel.html"
+```
+
+The "Download the plan" buttons appear automatically when that file exists.
 
 The social preview images (`public/og.png`, `public/og-ru.png`) and `public/logo.png` are rendered from SVG:
 

@@ -1,5 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import Logo from './Logo.astro';
 import { site, phases, budget, printOrder, makerSpace, roadmap } from '../data/plan';
 import { ui } from '../i18n/ui';
@@ -10,7 +11,7 @@ const { lang } = Astro.props;
 const t = <T extends Record<Lang, string>>(x: T) => x[lang];
 
 // Drop the exported deck at public/sock-fleet-plan.pdf and the download buttons appear.
-const hasPdf = existsSync(new URL('../../public/sock-fleet-plan.pdf', import.meta.url));
+const hasPdf = existsSync(join(process.cwd(), 'public', 'sock-fleet-plan.pdf'));
 const ms = t(ui.demo.ms);
 ---
 

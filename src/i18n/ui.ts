@@ -27,17 +27,17 @@ export const ui = {
   },
   why: {
     eyebrow: l('Why', 'Зачем'),
-    h2: l('Robot fleet management is AI platform work in the physical world', 'Управление флотом роботов — это работа ИИ-платформы в физическом мире'),
+    h2: l('The robots are the fun part. The fleet platform is the real project.', 'Роботы — это весело. Настоящий проект — платформа флота.'),
     lead: l(
-      'Deploying, monitoring and alerting on AI agents carries straight over to robots. The robots only need to be good enough to produce real data, real failures and real deployments. The fleet platform is what has to be excellent.',
-      'Развёртывание, мониторинг и оповещения для ИИ-агентов напрямую переносятся на роботов. Роботам достаточно быть настолько хорошими, чтобы давать настоящие данные, настоящие сбои и настоящие выкатки. А вот платформа флота должна быть отличной.',
+      'A robot that works once is a demo. A fleet that keeps working needs deploys, monitoring, alerts and guardrails. The robots only need to be good enough to produce real data, real failures and real deployments; the platform is what has to be excellent.',
+      'Робот, который сработал один раз, — это демо. Флоту, который работает постоянно, нужны выкатки, мониторинг, оповещения и ограничители. Роботам достаточно давать настоящие данные, настоящие сбои и настоящие выкатки, а вот платформа должна быть отличной.',
     ),
-    th: [l('Platform job', 'Задача платформы'), l('For AI agents', 'Для ИИ-агентов'), l('For robots', 'Для роботов'), l('What’s new', 'Что нового')],
+    th: [l('Platform job', 'Задача платформы'), l('What it does', 'Что делает'), l('Why it’s hard with robots', 'Почему с роботами это сложно')],
     rows: [
-      [l('Deploy', 'Развёртывание'), l('Release agent versions', 'Выпуск версий агентов'), l('Over-the-air policy updates, canary on one robot, automatic rollback', 'Обновления моделей по воздуху, канареечный выпуск на одном роботе, автоматический откат'), l('Robots go offline mid-rollout', 'Роботы уходят офлайн посреди выкатки')],
-      [l('Monitor', 'Мониторинг'), l('Traces and metrics', 'Трейсы и метрики'), l('Task success, control-loop timing, battery, motor temperature', 'Успешность задач, тайминги контура управления, батарея, температура моторов'), l('High-rate sensor data', 'Высокочастотные данные сенсоров')],
-      [l('Alert', 'Оповещения'), l('Error rates', 'Частота ошибок'), l('Stuck, tipped over, offline, success rate dropping', 'Застрял, перевернулся, офлайн, падает успешность'), l('Real-world causes', 'Причины из реального мира')],
-      [l('Guardrails', 'Ограничители'), l('Policy filters', 'Фильтры политик'), l('Emergency stop, no-go zones, speed limits', 'Аварийная остановка, запретные зоны, ограничение скорости'), l('Kids nearby: never optional', 'Рядом дети: без исключений')],
+      [l('Deploy', 'Развёртывание'), l('Over-the-air policy updates, canary on one robot, automatic rollback', 'Обновления моделей по воздуху, канареечный выпуск на одном роботе, автоматический откат'), l('Robots go offline mid-rollout', 'Роботы уходят офлайн посреди выкатки')],
+      [l('Monitor', 'Мониторинг'), l('Task success, control-loop timing, battery, motor temperature', 'Успешность задач, тайминги контура управления, батарея, температура моторов'), l('High-rate sensor data', 'Высокочастотные данные сенсоров')],
+      [l('Alert', 'Оповещения'), l('Stuck, tipped over, offline, success rate dropping', 'Застрял, перевернулся, офлайн, падает успешность'), l('Real-world causes', 'Причины из реального мира')],
+      [l('Guardrails', 'Ограничители'), l('Emergency stop, no-go zones, speed limits', 'Аварийная остановка, запретные зоны, ограничение скорости'), l('Kids nearby: never optional', 'Рядом дети: без исключений')],
     ],
   },
   how: {
